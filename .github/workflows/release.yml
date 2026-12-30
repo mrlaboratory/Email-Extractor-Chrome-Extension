@@ -1,0 +1,24 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check that the tag matches the manifest version
+        run: test "v$(jq -r .version extension/manifest.json)" = "$GITHUB_REF_NAME"
+      - name: Build zip
+        run: |
+          cp -r extension email-extractor
+          zip -r email-extractor.zip email-extractor
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" email-extractor.zip --verify-tag --title "$GITHUB_REF_NAME" --generate-notes

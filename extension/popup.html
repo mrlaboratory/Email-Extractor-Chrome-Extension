@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Unlimited Email Extractor</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div><strong id="count">0</strong> <span id="label">emails found</span></div>
+    <button id="rescan" class="quiet" title="Clear the list and scan this page again">Rescan</button>
+  </header>
+  <button id="load" class="secondary">Auto-load all comments</button>
+  <p id="status" role="status"></p>
+  <ul id="list" aria-label="Emails"></ul>
+  <footer>
+    <button id="copy" class="primary" disabled>Copy all</button>
+    <button id="csv" class="secondary" disabled>Download CSV</button>
+  </footer>
+  <script src="popup.js"></script>
+</body>
+</html>
